@@ -1,34 +1,34 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# test_Manito: every test, probe and size probe of Manito. The program lives in a SIBLING repository
-# (src_Manito); the documentation in another (doc_Manito). The engines it needs (src_VkCanvasLbLaw,
-# src_VulkanFontEngine, src_VkCompute) are siblings of src_Manito, and the shared framework test
-# canvas_records_test comes from test_VkCanvasLbLaw. Nothing is nested; override the paths with the cache
+# test-manito: every test, probe and size probe of Manito. The program lives in a SIBLING repository
+# (src-manito); the documentation in another (doc-manito). The engines it needs (src-vulkan-canvas-engine,
+# src-vulkan-font-engine, src-vulkan-compute-engine) are siblings of src-manito, and the shared framework test
+# canvas_records_test comes from test-vulkan-canvas-engine. Nothing is nested; override the paths with the cache
 # variables below.
 #
-#   cmake -S test_Manito -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+#   cmake -S test-manito -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 #   cmake --build build && ctest --test-dir build --output-on-failure
 #
 # The GPU/NVENC/ffmpeg/Manim-reference tests skip themselves (exit 77) when their environment is missing.
 cmake_minimum_required(VERSION 3.22)
 project(manito_tests LANGUAGES C CXX)
 
-set(MANITO_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src_Manito" CACHE PATH
-    "Path of the program repository (src_Manito)")
-set(MANITO_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_Manito" CACHE PATH
-    "Path of the documentation repository (doc_Manito); informational only, no test reads it")
-set(MANITO_VKCANVAS_TEST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../test_VkCanvasLbLaw" CACHE PATH
-    "Path of test_VkCanvasLbLaw (it owns core canvas_records_test.cc)")
+set(MANITO_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src-manito" CACHE PATH
+    "Path of the program repository (src-manito)")
+set(MANITO_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc-manito" CACHE PATH
+    "Path of the documentation repository (doc-manito); informational only, no test reads it")
+set(MANITO_VKCANVAS_TEST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../test-vulkan-canvas-engine" CACHE PATH
+    "Path of test-vulkan-canvas-engine (it owns core canvas_records_test.cc)")
 get_filename_component(MANITO_SRC_DIR "${MANITO_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 get_filename_component(MANITO_VKCANVAS_TEST_DIR "${MANITO_VKCANVAS_TEST_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 if(NOT EXISTS "${MANITO_SRC_DIR}/CMakeLists.txt" OR NOT EXISTS "${MANITO_SRC_DIR}/cli/CMakeLists.txt")
   message(FATAL_ERROR
-    "test_Manito: the program (src_Manito) was not found at '${MANITO_SRC_DIR}'.\n"
-    "Place src_Manito next to test_Manito, or pass -DMANITO_SRC_DIR=/path/to/src_Manito.")
+    "test-manito: the program (src-manito) was not found at '${MANITO_SRC_DIR}'.\n"
+    "Place src-manito next to test-manito, or pass -DMANITO_SRC_DIR=/path/to/src-manito.")
 endif()
 if(NOT EXISTS "${MANITO_VKCANVAS_TEST_DIR}/tests/core/canvas_records_test.cc")
   message(FATAL_ERROR
-    "test_Manito: test_VkCanvasLbLaw was not found at '${MANITO_VKCANVAS_TEST_DIR}' (needed for canvas_records_test).\n"
-    "Place it next to test_Manito, or pass -DMANITO_VKCANVAS_TEST_DIR=/path/to/test_VkCanvasLbLaw.")
+    "test-manito: test-vulkan-canvas-engine was not found at '${MANITO_VKCANVAS_TEST_DIR}' (needed for canvas_records_test).\n"
+    "Place it next to test-manito, or pass -DMANITO_VKCANVAS_TEST_DIR=/path/to/test-vulkan-canvas-engine.")
 endif()
 
 # Same defaults as the original top level, but Debug (the original was built Debug for the baseline).
@@ -40,8 +40,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 enable_testing()
 
-# The whole program: manito, manito_* libraries, shaders. Its sibling engines are found from src_Manito
-# (../src_VkCanvasLbLaw, ../src_VulkanFontEngine, ../src_VkCompute); -DVK_CANVAS_DIR= etc. override.
+# The whole program: manito, manito_* libraries, shaders. Its sibling engines are found from src-manito
+# (../src-vulkan-canvas-engine, ../src-vulkan-font-engine, ../src-vulkan-compute-engine); -DVK_CANVAS_DIR= etc. override.
 add_subdirectory("${MANITO_SRC_DIR}" manito_src)
 
 set(_T "${CMAKE_CURRENT_SOURCE_DIR}")
