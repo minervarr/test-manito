@@ -41,7 +41,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 enable_testing()
 
 # The whole program: manito, manito_* libraries, shaders. Its sibling engines are found from src_Manito
-# (../src_VkCanvasLbLaw, ../src_VulkanFontEngine, ../src_VkCompute); -DVK_CANVAS_DIR= etc. override.
+# (bundled submodules src_Manito/src_VkCanvasLbLaw, its nested src_VulkanFontEngine, src_Manito/src_VkCompute); -DVK_CANVAS_DIR= etc. override.
 add_subdirectory("${MANITO_SRC_DIR}" manito_src)
 
 set(_T "${CMAKE_CURRENT_SOURCE_DIR}")
