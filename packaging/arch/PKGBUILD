@@ -1,7 +1,7 @@
 # Maintainer: nava <nava@noreply.com>
 #
 # Manito for Arch Linux: the command-line animation renderer (`manito`). Install it and run `manito`.
-# Source is the local checkout; src-vulkan-canvas-engine / src-vulkan-font-engine / src-vulkan-compute-engine are the sibling checkouts next to it:
+# Source is the local checkout; src_VkCanvasLbLaw / src_VulkanFontEngine / src_VkCompute are the sibling checkouts next to it:
 #     MANITO_SRC=/path/to/Manito makepkg -f
 # (default: two directories above this file, i.e. the repository root).
 pkgname=manito
