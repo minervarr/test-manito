@@ -20,7 +20,7 @@ set(MANITO_VKCANVAS_TEST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../test_VkCanvasLbLaw"
     "Path of test_VkCanvasLbLaw (it owns core canvas_records_test.cc)")
 get_filename_component(MANITO_SRC_DIR "${MANITO_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 get_filename_component(MANITO_VKCANVAS_TEST_DIR "${MANITO_VKCANVAS_TEST_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
-if(NOT EXISTS "${MANITO_SRC_DIR}/CMakeLists.txt" OR NOT EXISTS "${MANITO_SRC_DIR}/cli/CMakeLists.txt")
+if(NOT EXISTS "${MANITO_SRC_DIR}/CMakeLists.txt")
   message(FATAL_ERROR
     "test_Manito: the program (src_Manito) was not found at '${MANITO_SRC_DIR}'.\n"
     "Place src_Manito next to test_Manito, or pass -DMANITO_SRC_DIR=/path/to/src_Manito.")
@@ -45,6 +45,10 @@ enable_testing()
 add_subdirectory("${MANITO_SRC_DIR}" manito_src)
 
 set(_T "${CMAKE_CURRENT_SOURCE_DIR}")
+
+# ---- The `manito` command line (developer tool: renders a registered scene to video) ---------------
+add_executable(manito ${_T}/cli/src/main.cc)
+target_link_libraries(manito PRIVATE manito_scenes manito_render manito_video manito_parte manito_tex)
 
 # ---- engines/anim -----------------------------------------------------------
 foreach(t rate timeline tween)
