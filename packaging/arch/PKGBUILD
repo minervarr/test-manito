@@ -1,0 +1,36 @@
+# Maintainer: nava <nava@noreply.com>
+#
+# Manito for Arch Linux: the command-line animation renderer (`manito`). Install it and run `manito`.
+# Source is the local checkout; src-vulkan-canvas-engine / src-vulkan-font-engine / src-vulkan-compute-engine are the sibling checkouts next to it:
+#     MANITO_SRC=/path/to/Manito makepkg -f
+# (default: two directories above this file, i.e. the repository root).
+pkgname=manito
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Command-line animation renderer: scenes, text as exact paths, GPU frame renderer, video output"
+arch=('x86_64')
+url="https://github.com/minervarr/manito"
+license=('AGPL3')
+depends=('vulkan-icd-loader' 'gcc-libs' 'harfbuzz' 'libx11' 'ffmpeg')
+makedepends=('cmake' 'ninja' 'pkgconf' 'slang' 'vulkan-headers')
+options=('!strip')
+
+_src="${MANITO_SRC:-$startdir/../..}"
+
+build() {
+  cmake -G Ninja -S "$_src" -B "$srcdir/build" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DVCE_SLANGC=/usr/bin/slangc \
+    -Wno-dev
+  cmake --build "$srcdir/build" --parallel "${MANITO_JOBS:-$(nproc)}" --target manito
+}
+
+package() {
+  # The renderer looks for assets/ (shaders) next to its executable: one private folder + a launcher.
+  install -Dm755 "$srcdir/build/cli/manito" "$pkgdir/usr/lib/manito/manito"
+  cp -r "$srcdir/build/assets" "$pkgdir/usr/lib/manito/assets"
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/manito" <<'EOS'
+#!/bin/sh
+exec /usr/lib/manito/manito "$@"
+EOS
+}
